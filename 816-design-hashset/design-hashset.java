@@ -1,20 +1,22 @@
 class MyHashSet {
-    boolean[] set;
+    boolean[] arr;
     public MyHashSet() {
-       set = new boolean[1000001];
-        
+        arr=new boolean[1000001];
     }
     
     public void add(int key) {
-        set[key]=true;
+        arr[key]=true;
     }
     
     public void remove(int key) {
-        set[key]=false;
+        arr[key]=false;
+
+        
     }
     
     public boolean contains(int key) {
-        return set[key];
+        return arr[key];
+            
     }
 }
 
