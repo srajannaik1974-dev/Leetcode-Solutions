@@ -1,14 +1,11 @@
 class Solution {
-    public String longestCommonPrefix(String[] str) {
-        int n=str.length;
-         String prefix=str[0];
+    public String longestCommonPrefix(String[] strs) {
+        int n=strs.length;
+        String prefix=strs[0];
         for(int i=0;i<n;i++){
-           while(!str[i].startsWith(prefix)){
+        while(!strs[i].startsWith(prefix)){
             prefix=prefix.substring(0,prefix.length()-1);
-           }
-                
-            }return prefix;
-            
         }
-
+        }return prefix;
     }
+}
