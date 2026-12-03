@@ -14,15 +14,17 @@
  * }
  */
 class Solution {
-    public void dfs(TreeNode root,ArrayList<Integer> ans){
-        if(root==null)return;
-        dfs(root.left,ans);
-        ans.add(root.val);
-        dfs(root.right,ans);
-    }
+    ArrayList<Integer> arr=new ArrayList<>();
     public List<Integer> inorderTraversal(TreeNode root) {
-        ArrayList<Integer> ans=new ArrayList<>();
-        dfs(root,ans);
-        return ans;
+        inorder(root);
+        return arr;
+    }
+    public void inorder(TreeNode root){
+        if(root==null){
+            return ;
+        }
+        inorder(root.left);
+        arr.add(root.val);
+        inorder(root.right);
     }
 }
