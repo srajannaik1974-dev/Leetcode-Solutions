@@ -15,21 +15,22 @@
  */
 class Solution {
     public boolean isSymmetric(TreeNode root) {
-       isMirror(root.left);
-       return identical(root.left,root.right); 
+        if(root==null){
+            return true;
+        }
+        return dfs(root,root);
     }
-    public void isMirror(TreeNode root){
-        if(root==null) return;
-        TreeNode temp=root.left;
-        root.left=root.right;
-        root.right=temp;
-        isMirror(root.left);
-        isMirror(root.right);
-    }
-    public boolean identical(TreeNode p,TreeNode q){
-        if(p==null && q==null )return true;
-        if(p==null || q==null) return false;
-        if(p.val!=q.val) return false;
-        return identical(p.left,q.left) && identical(p.right,q.right);
+    public boolean dfs(TreeNode root1,TreeNode root2){
+        if(root1==null && root2==null){
+            return true;
+        }
+        if(root1==null || root2==null){
+            return false;
+        }
+        if(root1.val!=root2.val){
+            return false;
+        }
+        return dfs(root1.left,root2.right) && dfs(root1.right,root2.left);
+        
     }
 }
