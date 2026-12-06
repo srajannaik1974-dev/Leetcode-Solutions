@@ -47,6 +47,6 @@ class Solution {
             }
             if(foundX && foundY) return true;
             if(foundX || foundY) return false;
-        }return false;
+        }return true;
     }
 }
