@@ -12,11 +12,10 @@ class Solution {
             }else if (ch=='{'){
                 st.push('}');
             }else {
-                if( !st.isEmpty() && st.peek()==s.charAt(i)){
-                    st.pop();
-                }else{
-                    return false;
+                if( st.isEmpty() || st.peek()!=s.charAt(i)){
+                   return false;
                 }
+                st.pop();
                 
             }
         }return st.isEmpty();
