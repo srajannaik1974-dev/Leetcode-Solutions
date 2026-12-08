@@ -1,23 +1,23 @@
 class MinStack {
     Stack<Integer> st;
-    Stack<Integer> minStack;
+    Stack<Integer> minstack;
     public MinStack() {
-        st=new Stack<>();
-        minStack=new Stack<>();
+        st=new Stack();
+        minstack=new Stack();
     }
     
     public void push(int value) {
         st.push(value);
-        if(minStack.isEmpty() || minStack.peek()>=value){
-            minStack.push(value);
+        if(minstack.isEmpty() || minstack.peek()>=value){
+        minstack.push(value);
         }
     }
     
     public void pop() {
-        int removed=st.pop();
-        if(minStack.peek()==removed){
-            minStack.pop();
+        if(st.peek().equals(minstack.peek())){
+         minstack.pop();
         }
+        st.pop();
     }
     
     public int top() {
@@ -25,7 +25,7 @@ class MinStack {
     }
     
     public int getMin() {
-        return minStack.peek();
+        return minstack.peek();
     }
 }
 
